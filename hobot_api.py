@@ -223,9 +223,14 @@ def _room_from_config(r: dict) -> Room:
 def load_config(path: str | Path | None = None) -> dict:
     """Read config from a JSON file (if given/exists) overlaid with env vars."""
     cfg: dict = {}
-    p = Path(path or os.environ.get("HOBOT_CONFIG", "hobot_config.json"))
-    if p.exists():
-        cfg.update(json.loads(p.read_text()))
+    # first existing wins: explicit path, $HOBOT_CONFIG, ./hobot_config.json,
+    # ~/.config/hobot-api/config.json
+    candidates = [path, os.environ.get("HOBOT_CONFIG"), "hobot_config.json",
+                  Path.home() / ".config" / "hobot-api" / "config.json"]
+    for c in candidates:
+        if c and Path(c).exists():
+            cfg.update(json.loads(Path(c).read_text()))
+            break
     for key, env in [("dev_id", "HOBOT_DEV_ID"), ("ip", "HOBOT_IP"),
                      ("local_key", "HOBOT_LOCAL_KEY"), ("version", "HOBOT_VERSION")]:
         if os.environ.get(env):
@@ -441,19 +446,24 @@ def _main(argv: list[str]) -> int:
         bot.clean_rooms(sel)
         print("started", sel)
     else:
-        print("usage: python hobot_api.py status [--raw]")
-        print("       python hobot_api.py alerts     (exit 2 if anything needs attention)")
-        print("       python hobot_api.py sensors-cleaned   (reset reminder AFTER cleaning)")
-        print("       python hobot_api.py rooms      (table from your config)")
-        print("       python hobot_api.py last       (last selection, read from the robot)")
-        print("       python hobot_api.py clean <room>=<mode> ...")
-        print("       python hobot_api.py mode <auto|home|pause|stop|zone|...>")
+        print("usage: hobot-api status [--raw]")
+        print("       hobot-api alerts     (exit 2 if anything needs attention)")
+        print("       hobot-api sensors-cleaned   (reset reminder AFTER cleaning)")
+        print("       hobot-api rooms      (table from your config)")
+        print("       hobot-api last       (last selection, read from the robot)")
+        print("       hobot-api clean <room>=<mode> ...")
+        print("       hobot-api mode <auto|home|pause|stop|zone|...>")
         print("\nclean modes:", ", ".join(MODES))
         print("dp 3 modes:", ", ".join(DPS[DP_MODE]["range"][:15]))
         return 1
     return 0
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Console-script entry point (`hobot-api ...`)."""
     import sys
-    raise SystemExit(_main(sys.argv))
+    raise SystemExit(_main(["hobot-api", *sys.argv[1:]]))
+
+
+if __name__ == "__main__":
+    main()

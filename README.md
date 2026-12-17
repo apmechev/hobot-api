@@ -16,11 +16,16 @@ app and verified against a real robot; it's written up in [PROTOCOL.md](PROTOCOL
 ## Install
 
 ```bash
-pip install -r requirements.txt     # just tinytuya
-cp hobot_config.example.json hobot_config.json
+pip install git+https://github.com/<you>/hobot-api.git     # or a tag: ...hobot-api.git@v0.1.0
 ```
 
-Then fill in `hobot_config.json` (see below). It is git-ignored.
+This installs the `hobot-api` command and the `hobot_api` module (dependency: `tinytuya`).
+For development, clone the repo and `pip install -e .`.
+
+Create a config from [`hobot_config.example.json`](hobot_config.example.json) and fill it
+in (see below). It is looked up, first match wins, at: the path you pass, `$HOBOT_CONFIG`,
+`./hobot_config.json`, then `~/.config/hobot-api/config.json`. On a server, use the last
+one (or env vars) so it doesn't depend on the working directory.
 
 ## Configuration
 
@@ -49,21 +54,21 @@ Any of `dev_id`, `ip`, `local_key`, `version` can instead come from
 a different config file.
 
 Room IDs (the D8 numbers them from 100) aren't named anywhere the LAN can see.
-To map them, start a single-room clean from the Hobot app and run `python hobot_api.py last`
+To map them, start a single-room clean from the Hobot app and run `hobot-api last`
 — the robot reports the selected room's ID and mode. Use a different mode per room if you
 start several at once.
 
 ## Command line
 
 ```bash
-python hobot_api.py status [--raw]      # decoded datapoints (battery, state, tank, bin, ...)
-python hobot_api.py alerts              # exit code 2 if anything needs attention
-python hobot_api.py rooms               # the room table from your config
-python hobot_api.py last                # last room selection, read from the robot
-python hobot_api.py clean kitchen=dry bathroom=deep_cleaning
-python hobot_api.py clean 104=eco       # rooms by ID work too
-python hobot_api.py mode home           # DP 3: auto | home | pause | stop | zone | ...
-python hobot_api.py sensors-cleaned     # reset the "clean the sensors" reminder
+hobot-api status [--raw]      # decoded datapoints (battery, state, tank, bin, ...)
+hobot-api alerts              # exit code 2 if anything needs attention
+hobot-api rooms               # the room table from your config
+hobot-api last                # last room selection, read from the robot
+hobot-api clean kitchen=dry bathroom=deep_cleaning
+hobot-api clean 104=eco       # rooms by ID work too
+hobot-api mode home           # DP 3: auto | home | pause | stop | zone | ...
+hobot-api sensors-cleaned     # reset the "clean the sensors" reminder
 ```
 
 Cleaning modes (confirmed against the robot): `standard` `power_suction` `eco`
@@ -140,6 +145,10 @@ over `LegeeD8.status()` and easy to recreate.
 | `PROTOCOL.md` | datapoints, room/mode encoding, captured exchanges |
 | `schema.json` | the robot's Tuya datapoint schema |
 | `hobot_config.example.json` | config template |
+
+## License
+
+MIT — see [LICENSE](LICENSE).
 
 ## Security
 
