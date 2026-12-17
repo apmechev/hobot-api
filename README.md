@@ -16,7 +16,7 @@ app and verified against a real robot; it's written up in [PROTOCOL.md](PROTOCOL
 ## Install
 
 ```bash
-pip install git+https://github.com/<you>/hobot-api.git     # or a tag: ...hobot-api.git@v0.1.0
+pip install git+https://github.com/apmechev/hobot-api.git     # or a tag: ...hobot-api.git@v0.1.0
 ```
 
 This installs the `hobot-api` command and the `hobot_api` module (dependency: `tinytuya`).
