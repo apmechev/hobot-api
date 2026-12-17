@@ -1,0 +1,48 @@
+{
+  "dev_id": "YOUR_DEVICE_ID",
+  "ip": "192.168.0.x",
+  "local_key": "PUT_LOCAL_KEY_HERE",
+  "version": 3.3,
+  "rooms": [
+    {
+      "room_id": 100,
+      "name": "kitchen",
+      "preferred_mode": "dry"
+    },
+    {
+      "room_id": 101,
+      "name": "kids-bedroom",
+      "preferred_mode": "dry"
+    },
+    {
+      "room_id": 102,
+      "name": "atrium",
+      "preferred_mode": "deep_cleaning"
+    },
+    {
+      "room_id": 103,
+      "name": "living room",
+      "preferred_mode": "standard"
+    },
+    {
+      "room_id": 104,
+      "name": "bathroom",
+      "preferred_mode": "deep_cleaning"
+    },
+    {
+      "room_id": 105,
+      "name": "office",
+      "preferred_mode": "power_suction"
+    },
+    {
+      "room_id": 106,
+      "name": "master-bedroom",
+      "preferred_mode": "dry"
+    },
+    {
+      "room_id": 107,
+      "name": "dining room",
+      "preferred_mode": "eco"
+    }
+  ]
+}

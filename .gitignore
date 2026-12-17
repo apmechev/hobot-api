@@ -1,0 +1,13 @@
+# secrets / private
+hobot_config.json
+test.py
+*.hprof
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+
+# third-party app decompiles and APKs (large, not ours)
+HOBOT_LEGEE_*/
+*.apk
